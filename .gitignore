@@ -43,3 +43,6 @@ coverage/
 
 # Build-time SSR bundle (scripts/prerender.js)
 .ssr/
+
+# Personal interview prep (not part of the site)
+interview-prep/
