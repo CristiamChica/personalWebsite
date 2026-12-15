@@ -14,6 +14,7 @@ const THREADS = [
     blurb: 'Conditions under which Q-learning algorithms drift from competitive pricing into a tacit, supracompetitive equilibrium, and which equilibrium concepts support that behavior.',
     threadId: 'algorithmic-collusion',
     Diagram: CollusionChart,
+    demo: { href: '/research/collusion-simulator', label: 'Run the simulation in your browser →' },
     reverse: false
   },
   {
@@ -50,6 +51,7 @@ function ThreadBlock({ thread }) {
         <p className="rs-kicker">{thread.kicker}</p>
         <h3 className="rs-thread-title">{thread.title}</h3>
         <p className="rs-thread-blurb">{thread.blurb}</p>
+        {thread.demo && <a href={thread.demo.href} className="link-action rs-thread-demo">{thread.demo.label}</a>}
         <div className="rs-thread-papers">
           {threadPapers.map((paper, i) => (
             <PaperRow

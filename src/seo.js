@@ -17,6 +17,11 @@ export const ROUTES = {
     title: 'Research | Cristian Chica',
     description: 'Papers by Cristian Chica on algorithmic collusion by Q-learning agents, competition in two-sided markets with network externalities, and dynamic pricing of customer memberships.'
   },
+  '/research/collusion-simulator': {
+    label: 'Collusion simulator',
+    title: 'Two Pricing Algorithms Learn to Collude | Cristian Chica',
+    description: 'An interactive simulation: two Q-learning firms set prices and learn to charge above the competitive level, then punish undercutting. Runs in your browser; every run is reproducible from its link.'
+  },
   '/cv': {
     label: 'CV',
     title: 'CV | Cristian Chica',
