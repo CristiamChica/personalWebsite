@@ -6,7 +6,7 @@ import './Header.css'
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1')
 const NAV = [
   { href: '/', label: 'Home', active: path === '/' || path === '/index' },
-  { href: '/research', label: 'Research', active: path === '/research' },
+  { href: '/research', label: 'Research', active: path.startsWith('/research') },
   { href: '/writing', label: 'Writing', active: path.startsWith('/writing') },
   { href: '/cv', label: 'CV', active: path === '/cv' }
 ]

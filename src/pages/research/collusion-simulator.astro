@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro'
+import CollusionSimulator, { DEFAULT_CONTROLS, toParams } from '../../components/simulator/CollusionSimulator.jsx'
+import { simulate } from '../../sim/qlearning.ts'
+import '../../components/writing/Writing.css'
+import '../../components/diagrams/openaiMathAudit/charts.css'
+
+// The default run is computed at build time, so the page arrives with a real simulation already
+// drawn; the browser only re-runs it (in a Web Worker) when the visitor changes a setting.
+const initial = simulate(toParams(DEFAULT_CONTROLS))
+const CODE = 'https://github.com/CristiamChica/personalWebsite/tree/main/src/sim'
+---
+<Base route="/research/collusion-simulator">
+  <div class="wr-page container">
+    <header class="wr-header">
+      <h1 class="wr-title">Two pricing algorithms learn to collude</h1>
+      <p class="wr-intro">
+        Two firms set prices with Q-learning, a standard reinforcement-learning algorithm. They can't
+        communicate and nobody tells them to cooperate. They usually end up charging well above the
+        competitive price, and they cut prices to punish a rival who undercuts them. Change the settings
+        and run it yourself; it takes about a second.
+      </p>
+    </header>
+
+    <CollusionSimulator client:visible initial={initial} />
+
+    <section class="wr-header sim-notes">
+      <h2 class="wr-row-title">Where this comes from</h2>
+      <p class="wr-intro">
+        The market is the baseline of <a href="https://doi.org/10.1257/aer.20190623">Calvano, Calzolari,
+        Denicolò and Pastorello (2020)</a>: two firms selling differentiated products, logit demand, 15 possible
+        prices. Each firm remembers last period's prices and learns which price to charge after each pair.
+        The headline number is their profit gain: 0% is the competitive (Nash) outcome and 100% is what a
+        monopolist owning both firms would earn. Across seeds, the rival punishes a price cut in most runs,
+        but the firms don't always return to their earlier prices afterwards.
+      </p>
+      <p class="wr-intro">
+        My papers study when and why this happens.{' '}
+        <a href="https://arxiv.org/abs/2505.22909" data-track="paper_click" data-paper-title="Learning to Charge More: A Theoretical Study of Collusion by Q-Learning Agents" data-location="simulator_page">Learning to Charge More</a>{' '}
+        gives conditions under which Q-learning firms consistently charge supracompetitive prices, and which
+        equilibrium strategies support them.{' '}
+        <a href="https://arxiv.org/abs/2407.04088" data-track="paper_click" data-paper-title="Artificial Intelligence and Algorithmic Price Collusion in Two-sided Markets" data-location="simulator_page">Algorithmic Price Collusion in Two-sided Markets</a>{' '}
+        runs simulations like this one for platforms that serve two sides of a market, where network effects
+        make collusion stronger.
+      </p>
+      <p class="wr-intro">
+        The simulation is a TypeScript port of the research code I wrote with Yinglong Guo. It runs in a Web
+        Worker so the page stays responsive, and a seeded random number generator makes every run
+        reproducible from its link. Its <a href={CODE}>tests</a> check the market against the prices
+        Calvano et al. report and check that the simulation reproduces their main findings: prices above the
+        competitive level, punishment of deviations, and more collusion when firms are more patient.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sim-notes {
+    padding-top: var(--space-10);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 720px;
+  }
+</style>

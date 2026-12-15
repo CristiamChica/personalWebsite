@@ -1,0 +1,179 @@
+/* Pricing simulator: controls on the left, results on the right; stacked on narrow screens */
+
+.sim {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: var(--space-9);
+  align-items: start;
+}
+
+.sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  position: sticky;
+  top: var(--space-7);
+}
+
+.sim-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sim-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: var(--type-small);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.sim-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.sim-hint {
+  font: var(--type-small);
+  color: var(--text-muted);
+}
+
+.sim-control input[type='range'] {
+  width: 100%;
+  accent-color: var(--midori-600);
+}
+
+.sim-segment {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.sim-seg {
+  cursor: pointer;
+}
+
+.sim-seg--on {
+  border-color: var(--byakuroku-500);
+  background: var(--surface-selected);
+  color: var(--byakuroku-800);
+}
+
+.sim-seed {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.sim-seed input {
+  width: 110px;
+  height: var(--control-h-m, 36px);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface-raised);
+  color: var(--text-body);
+  font: var(--type-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.sim-headline {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.sim-big {
+  font: var(--weight-medium) 56px/1 var(--font-display);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-big-note {
+  font: var(--type-prose);
+  color: var(--text-secondary);
+  max-width: 420px;
+}
+
+.sim-results .ch:first-of-type {
+  margin-top: var(--space-6);
+}
+
+/* Line chart */
+.lc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.lc-plot {
+  position: relative;
+}
+
+.lc-plot svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.lc-grid {
+  stroke: var(--border-hairline);
+  stroke-width: 1;
+}
+
+.lc-axis {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.lc-tick,
+.lc-ref-label,
+.lc-end {
+  font: var(--weight-regular) 12px/1 var(--font-sans);
+  fill: var(--text-muted);
+}
+
+.lc-end {
+  fill: var(--text-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.lc-ref {
+  stroke: var(--stone-400);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.lc-annotate {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+
+.lc-cross {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+
+@media (max-width: 860px) {
+  .sim {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .sim-controls {
+    position: static;
+  }
+
+  .sim-big {
+    font-size: 44px;
+  }
+}

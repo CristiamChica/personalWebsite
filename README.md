@@ -9,6 +9,7 @@ npm install
 npm run dev       # dev server at http://localhost:4321
 npm run build     # static build -> dist/
 npm run preview   # serve the production build
+npm test          # unit tests (vitest), including the simulator checks
 ```
 
 Deploys to Vercel automatically on every push to `main`; pull requests get a preview deployment.
@@ -24,6 +25,7 @@ Deploys to Vercel automatically on every push to `main`; pull requests get a pre
 | Page components | `src/components/` | React, rendered to static HTML. No React ships to the browser unless a page uses `client:*`. |
 | Browser script | `src/scripts/site.js` | The only JavaScript on most pages (~2 KB gzipped): email links, copy button, consent banner, analytics clicks, privacy opt-out. |
 | Interactive islands | `src/pages/writing/openai-math-release.astro` | The post hydrates with `client:idle` for its interactive charts. |
+| Pricing simulator | `src/sim/`, `src/components/simulator/` | Q-learning port in TypeScript (`qlearning.ts`), Calvano et al. market (`bertrand.ts`), seeded RNG (`rng.ts`), Web Worker (`worker.ts`). The page computes the default run at build time. Tests: `src/sim/sim.test.ts`. |
 | Design system | `src/agt-design/` | Tokens and components; tokens are imported in `src/index.css`. |
 
 ## Analytics
