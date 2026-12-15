@@ -120,44 +120,37 @@ export const trackCurrentPage = () => {
   trackPageView(document.title, window.location.href);
 };
 
-// Enhanced event tracking with validation
-export const trackEvent = (action, category = 'general', label = '', value = 0) => {
+// Sends a GA4 event with named parameters. Silently no-ops without consent or with Do Not Track.
+export const trackEvent = (name, params = {}) => {
   if (shouldDisableAnalytics()) return;
-
-  // Validate required parameters
-  if (!action || typeof action !== 'string') {
-    console.warn('Invalid action parameter for trackEvent:', action);
+  if (!name || typeof name !== 'string') {
+    console.warn('Invalid event name for trackEvent:', name);
     return;
   }
-
   try {
     if (typeof window !== 'undefined' && window.gtag) {
-      window.gtag('event', action, {
-        event_category: category,
-        event_label: label,
-        value: Number(value) || 0,
-      });
+      window.gtag('event', name, params);
     }
   } catch (error) {
     console.error('Error tracking event:', error);
   }
 };
 
-// Optimized tracking functions with better parameter handling
-export const trackButtonClick = (buttonName, location = 'unknown') => {
-  if (!buttonName) return;
-  trackEvent('click', 'button', `${buttonName} - ${location}`);
-};
+// Key events. Mark contact_email, cv_download and paper_click as key events in
+// GA4 Admin > Data display > Events so they show up as conversions.
+// `location` is where on the site the click happened (e.g. 'home_hero', 'cv_page').
+export const trackContactEmail = (method, location) =>
+  trackEvent('contact_email', { method, location });            // method: 'mailto' | 'copy'
 
-export const trackSocialClick = (platform, action = 'click') => {
-  if (!platform) return;
-  trackEvent(action, 'social', platform);
-};
+export const trackCvDownload = (location) =>
+  trackEvent('cv_download', { location });
 
-export const trackDownload = (fileName, fileType = 'pdf') => {
-  if (!fileName) return;
-  trackEvent('download', 'file', `${fileName} (${fileType})`);
-};
+export const trackPaperClick = (paperTitle, location, linkUrl) =>
+  trackEvent('paper_click', { paper_title: paperTitle, location, link_url: linkUrl });
+
+// Secondary events, useful for context but not key events.
+export const trackOutboundClick = (destination, location) =>
+  trackEvent('outbound_click', { destination, location });      // destination: 'LinkedIn', 'GitHub', ...
 
 // Enhanced opt-out/opt-in with cache invalidation
 export const optOutOfAnalytics = () => {

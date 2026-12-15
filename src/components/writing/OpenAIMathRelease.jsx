@@ -450,7 +450,7 @@ function OpenAIMathRelease() {
         </details>
 
         <p className="pt-contact">
-          Corrections are welcome: <EmailLink source="OpenAI math release post">email me</EmailLink>.
+          Corrections are welcome: <EmailLink source="post_openai_math_release">email me</EmailLink>.
         </p>
       </Section>
     </article>

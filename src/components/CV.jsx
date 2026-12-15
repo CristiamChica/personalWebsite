@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import './CV.css'
 import { papers } from '../data/papers.js'
 import PaperRow from './PaperRow.jsx'
-import { trackDownload, trackButtonClick } from '../utils/analytics'
+import { trackCvDownload } from '../utils/analytics'
 
 // Place the PDF at public/cv.pdf; it is served from the site root
 const CV_PDF = '/cv.pdf'
@@ -53,8 +53,7 @@ const TALKS = [
 
 function CV() {
   const handleDownload = () => {
-    trackDownload('CV_Cristian_Chica', 'pdf')
-    trackButtonClick('CV Download', 'CV Page')
+    trackCvDownload('cv_page')
   }
 
   return (
@@ -137,6 +136,7 @@ function CV() {
                 meta={`${paper.authors} · ${paper.year}`}
                 status={paper.statusShort}
                 href={paper.paperUrl}
+                location="cv_page"
                 size="sm"
               />
             ))}

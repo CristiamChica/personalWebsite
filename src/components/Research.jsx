@@ -5,6 +5,7 @@ import CollusionChart from './diagrams/CollusionChart.jsx'
 import TwoSidedDiagram from './diagrams/TwoSidedDiagram.jsx'
 import MembershipDiagram from './diagrams/MembershipDiagram.jsx'
 import PaperRow from './PaperRow.jsx'
+import { trackPaperClick } from '../utils/analytics'
 
 const THREADS = [
   {
@@ -58,6 +59,7 @@ function ThreadBlock({ thread }) {
               title={paper.title}
               meta={`${paper.authors} · ${paper.year} · ${paper.statusShort}`}
               href={paper.paperUrl}
+              location="research_page"
               size="sm"
             />
           ))}
@@ -94,7 +96,8 @@ function Research() {
         <div className="container">
           <p className="overline rs-eyebrow">Work before the PhD</p>
           {prePhDPublications.map(pub => (
-            <a key={pub.id} href={pub.url} className="rs-earlier-row" target="_blank" rel="noopener noreferrer">
+            <a key={pub.id} href={pub.url} className="rs-earlier-row" target="_blank" rel="noopener noreferrer"
+              onClick={() => trackPaperClick(pub.title, 'research_earlier', pub.url)}>
               <div className="rs-earlier-content">
                 <span className="rs-earlier-title">{pub.title}</span>
                 <span className="rs-earlier-meta">

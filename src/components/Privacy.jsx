@@ -102,6 +102,7 @@ function Privacy() {
             </p>
             <ul>
               <li>Pages you visit and time spent on each page</li>
+              <li>Which links and buttons you click, such as opening a paper, downloading the CV or the email link</li>
               <li>How you arrived at the site (search engine, direct link, etc.)</li>
               <li>Your approximate geographic location (country/city level)</li>
               <li>Device and browser information</li>

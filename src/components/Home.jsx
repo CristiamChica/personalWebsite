@@ -12,15 +12,14 @@ import PaperRow from './PaperRow.jsx'
 import CopyEmailButton from './CopyEmailButton.jsx'
 import EmailLink from './EmailLink.jsx'
 import { Plate } from '../agt-design/components/display/Plate.jsx'
-import { trackSocialClick } from '../utils/analytics'
+import { trackOutboundClick } from '../utils/analytics'
 
 const PUBLICATION_COUNT = papers.length + prePhDPublications.filter(p => p.type !== 'thesis').length
 
 const ADVISING_TOPICS = [
   'Algorithmic pricing and collusion risk',
   'Game-theoretic and IO modeling',
-  'Data and LLM infrastructure for regulatory data',
-  'Math tutoring (PhD level)'
+  'Data and LLM infrastructure for regulatory data'
 ]
 
 function NetworkGlyph() {
@@ -109,15 +108,15 @@ function Home() {
               multiple fields: algorithmic pricing, reinforcement learning and two-sided markets.
             </p>
             <div className="sc-hero-btns">
-              <EmailLink source="Home" className="btn btn--primary">Email me</EmailLink>
-              <a className="btn btn--secondary" href="https://www.linkedin.com/in/cccc24/" target="_blank" rel="noopener noreferrer" onClick={() => trackSocialClick('LinkedIn', 'redirect')}>LinkedIn</a>
-              <a className="btn btn--secondary" href="https://scholar.google.com/citations?user=7uZo3mQAAAAJ&hl=es&oi=ao" target="_blank" rel="noopener noreferrer" onClick={() => trackSocialClick('Google Scholar', 'redirect')}>Scholar</a>
-              <a className="btn btn--secondary" href="https://github.com/CristiamChica" target="_blank" rel="noopener noreferrer" onClick={() => trackSocialClick('GitHub', 'redirect')}>GitHub</a>
-              <a className="btn btn--secondary" href="https://x.com/ccchicac" target="_blank" rel="noopener noreferrer" onClick={() => trackSocialClick('X', 'redirect')}>X</a>
+              <EmailLink source="home_hero" className="btn btn--primary">Email me</EmailLink>
+              <a className="btn btn--secondary" href="https://www.linkedin.com/in/cccc24/" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('LinkedIn', 'home_hero')}>LinkedIn</a>
+              <a className="btn btn--secondary" href="https://scholar.google.com/citations?user=7uZo3mQAAAAJ&hl=es&oi=ao" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('Google Scholar', 'home_hero')}>Scholar</a>
+              <a className="btn btn--secondary" href="https://github.com/CristiamChica" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('GitHub', 'home_hero')}>GitHub</a>
+              <a className="btn btn--secondary" href="https://x.com/ccchicac" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('X', 'home_hero')}>X</a>
             </div>
             <div className="sc-email">
-              <EmailLink source="Home" className="sc-email-link" />
-              <CopyEmailButton source="Home" />
+              <EmailLink source="home_hero" className="sc-email-link" />
+              <CopyEmailButton source="home_hero" />
             </div>
           </div>
           <div className="sc-hero-right">
@@ -191,7 +190,7 @@ function Home() {
                     {project.href ? <CodeGlyph /> : <LockGlyph />}
                   </div>
                   {project.href
-                    ? <a href={project.href} className="link-action sc-card-link" target="_blank" rel="noopener noreferrer" onClick={() => trackSocialClick('GitHub', 'project')}>{project.cta}</a>
+                    ? <a href={project.href} className="link-action sc-card-link" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick(project.title, 'home_projects')}>{project.cta}</a>
                     : <span className="sc-card-note">{project.note}</span>}
                 </div>
                 <h3 className="sc-card-title sc-card-title--sm">{project.title}</h3>
@@ -221,6 +220,7 @@ function Home() {
                 meta={`${paper.authors} · ${paper.year}`}
                 status={paper.statusShort}
                 href={paper.paperUrl}
+                location="home_selected_papers"
                 size="lg"
               />
             ))}
@@ -235,14 +235,14 @@ function Home() {
             <div className="sc-advising-text">
               <p className="overline sc-eyebrow">Work with me</p>
               <h2 className="sc-advising-title">Advising & collaborations</h2>
-              <p className="sc-advising-lead">Open to advisory work, research collaborations and tutoring on:</p>
+              <p className="sc-advising-lead">Open to advisory work and research collaborations on:</p>
             </div>
             <ul className="sc-advising-list">
               {ADVISING_TOPICS.map(topic => <li key={topic}>{topic}</li>)}
             </ul>
             <div className="sc-advising-cta">
-              <EmailLink source="Advising" className="btn btn--primary btn--m">Email me</EmailLink>
-              <EmailLink source="Advising" className="sc-email-link" />
+              <EmailLink source="home_advising" className="btn btn--primary btn--m">Email me</EmailLink>
+              <EmailLink source="home_advising" className="sc-email-link" />
             </div>
           </div>
         </div>
@@ -263,7 +263,7 @@ function Home() {
                   <p className="sc-kicker">{ch.kicker}</p>
                   <p className="sc-channel-body">{ch.blurb}</p>
                 </div>
-                <a href={ch.href} className="link-action sc-card-link" target="_blank" rel="noopener noreferrer" aria-label={`${ch.cta.replace(' →', '')} on ${ch.name}`} onClick={() => trackSocialClick(ch.name, 'redirect')}>{ch.cta}</a>
+                <a href={ch.href} className="link-action sc-card-link" target="_blank" rel="noopener noreferrer" aria-label={`${ch.cta.replace(' →', '')} on ${ch.name}`} onClick={() => trackOutboundClick(ch.name, 'home_outreach')}>{ch.cta}</a>
               </div>
             ))}
           </div>

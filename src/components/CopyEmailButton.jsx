@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { emailAddress } from '../seo'
-import { trackButtonClick } from '../utils/analytics'
+import { trackContactEmail } from '../utils/analytics'
 
 async function copyText(text) {
   try {
@@ -27,7 +27,7 @@ function CopyEmailButton({ source, className = '' }) {
     setCopied(true)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setCopied(false), 2200)
-    trackButtonClick('Email Copy', source)
+    trackContactEmail('copy', source)
   }
 
   return (
