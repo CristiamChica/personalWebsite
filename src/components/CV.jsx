@@ -1,9 +1,7 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 import './CV.css'
 import { papers } from '../data/papers.js'
 import PaperRow from './PaperRow.jsx'
-import { trackCvDownload } from '../utils/analytics'
 
 // Place the PDF at public/cv.pdf; it is served from the site root
 const CV_PDF = '/cv.pdf'
@@ -52,10 +50,6 @@ const TALKS = [
 ]
 
 function CV() {
-  const handleDownload = () => {
-    trackCvDownload('cv_page')
-  }
-
   return (
     <section id="cv" className="cv">
       <div className="cv-container container">
@@ -65,10 +59,10 @@ function CV() {
             <p className="cv-lead">Short summary.</p>
           </div>
           <div className="cv-actions">
-            <a href={CV_PDF} download="Cristian_Chica_CV.pdf" className="btn btn--primary btn--m" onClick={handleDownload}>
+            <a href={CV_PDF} download="Cristian_Chica_CV.pdf" className="btn btn--primary btn--m" data-track="cv_download" data-location="cv_page">
               Download CV (PDF)
             </a>
-            <a href={CV_PDF} target="_blank" rel="noopener noreferrer" className="btn btn--secondary btn--m" onClick={handleDownload}>
+            <a href={CV_PDF} target="_blank" rel="noopener noreferrer" className="btn btn--secondary btn--m" data-track="cv_download" data-location="cv_page">
               View PDF
             </a>
           </div>
@@ -125,7 +119,7 @@ function CV() {
         <div className="cv-block">
           <div className="cv-block-head">
             <h2 className="overline cv-block-title">Selected papers</h2>
-            <Link to="/research" className="link-action">All research →</Link>
+            <a href="/research" className="link-action">All research →</a>
           </div>
           <div>
             {papers.slice(0, 3).map((paper, i) => (

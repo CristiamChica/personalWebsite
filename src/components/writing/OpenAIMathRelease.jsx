@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 import { Card } from '../../agt-design/components/display/Card.jsx'
 import { Tooltip } from '../../agt-design/components/feedback/Tooltip.jsx'
 import EmailLink from '../EmailLink.jsx'
@@ -99,7 +98,7 @@ function OpenAIMathRelease() {
     <article className="pt container">
       <header className="pt-header">
         <p className="pt-crumbline">
-          <Link to="/writing" className="pt-crumb">Writing</Link> · {post.topic}
+          <a href="/writing" className="pt-crumb">Writing</a> · {post.topic}
         </p>
         <h1 className="pt-title">{post.title}</h1>
         <p className="pt-dek">

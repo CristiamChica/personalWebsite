@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 import { posts, postPath } from '../../data/posts.js'
 import { formatDate } from './format.js'
 import './Writing.css'
@@ -17,13 +16,13 @@ function Writing() {
       <ol className="wr-list">
         {posts.map(post => (
           <li key={post.slug}>
-            <Link to={postPath(post)} className="wr-row">
+            <a href={postPath(post)} className="wr-row">
               <span className="wr-row-meta">
                 <time dateTime={post.published}>{formatDate(post.published)}</time> · {post.topic}
               </span>
               <span className="wr-row-title">{post.title}</span>
               <span className="wr-row-desc">{post.description}</span>
-            </Link>
+            </a>
           </li>
         ))}
       </ol>

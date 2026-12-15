@@ -46,3 +46,6 @@ coverage/
 
 # Personal interview prep (not part of the site)
 interview-prep/
+
+# Astro generated types
+.astro/

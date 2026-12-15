@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 import './Home.css'
 import photo520Webp from '../assets/images/personalphoto-520.webp'
 import photo800Webp from '../assets/images/personalphoto-800.webp'
@@ -12,7 +11,6 @@ import PaperRow from './PaperRow.jsx'
 import CopyEmailButton from './CopyEmailButton.jsx'
 import EmailLink from './EmailLink.jsx'
 import { Plate } from '../agt-design/components/display/Plate.jsx'
-import { trackOutboundClick } from '../utils/analytics'
 
 const PUBLICATION_COUNT = papers.length + prePhDPublications.filter(p => p.type !== 'thesis').length
 
@@ -109,10 +107,10 @@ function Home() {
             </p>
             <div className="sc-hero-btns">
               <EmailLink source="home_hero" className="btn btn--primary">Email me</EmailLink>
-              <a className="btn btn--secondary" href="https://www.linkedin.com/in/cccc24/" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('LinkedIn', 'home_hero')}>LinkedIn</a>
-              <a className="btn btn--secondary" href="https://scholar.google.com/citations?user=7uZo3mQAAAAJ&hl=es&oi=ao" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('Google Scholar', 'home_hero')}>Scholar</a>
-              <a className="btn btn--secondary" href="https://github.com/CristiamChica" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('GitHub', 'home_hero')}>GitHub</a>
-              <a className="btn btn--secondary" href="https://x.com/ccchicac" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick('X', 'home_hero')}>X</a>
+              <a className="btn btn--secondary" href="https://www.linkedin.com/in/cccc24/" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-destination="LinkedIn" data-location="home_hero">LinkedIn</a>
+              <a className="btn btn--secondary" href="https://scholar.google.com/citations?user=7uZo3mQAAAAJ&hl=es&oi=ao" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-destination="Google Scholar" data-location="home_hero">Scholar</a>
+              <a className="btn btn--secondary" href="https://github.com/CristiamChica" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-destination="GitHub" data-location="home_hero">GitHub</a>
+              <a className="btn btn--secondary" href="https://x.com/ccchicac" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-destination="X" data-location="home_hero">X</a>
             </div>
             <div className="sc-email">
               <EmailLink source="home_hero" className="sc-email-link" />
@@ -122,8 +120,8 @@ function Home() {
           <div className="sc-hero-right">
             <div className="sc-portrait">
               <picture>
-                <source type="image/webp" srcSet={`${photo520Webp} 520w, ${photo800Webp} 800w`} sizes="(max-width: 860px) 200px, 260px" />
-                <img src={photo520Jpg} alt="Cristian Chica" className="sc-portrait-img" width="520" height="650" fetchpriority="high" />
+                <source type="image/webp" srcSet={`${photo520Webp.src} 520w, ${photo800Webp.src} 800w`} sizes="(max-width: 860px) 200px, 260px" />
+                <img src={photo520Jpg.src} alt="Cristian Chica" className="sc-portrait-img" width="520" height="650" fetchpriority="high" />
               </picture>
             </div>
           </div>
@@ -158,7 +156,7 @@ function Home() {
             <div className="sc-card">
               <div className="sc-card-top">
                 <div className="sc-icon-badge"><NetworkGlyph /></div>
-                <Link to="/research" className="link-action sc-card-link">View research →</Link>
+                <a href="/research" className="link-action sc-card-link">View research →</a>
               </div>
               <h3 className="sc-card-title">Research</h3>
               <p className="sc-card-body">Papers on algorithmic collusion, two-sided markets, and dynamic pricing.</p>
@@ -170,7 +168,7 @@ function Home() {
             <div className="sc-card">
               <div className="sc-card-top">
                 <div className="sc-icon-badge"><DocGlyph /></div>
-                <Link to="/cv" className="link-action sc-card-link">View CV →</Link>
+                <a href="/cv" className="link-action sc-card-link">View CV →</a>
               </div>
               <h3 className="sc-card-title">CV</h3>
               <p className="sc-card-body">Full record: education, industry roles, publications, and talks.</p>
@@ -190,7 +188,7 @@ function Home() {
                     {project.href ? <CodeGlyph /> : <LockGlyph />}
                   </div>
                   {project.href
-                    ? <a href={project.href} className="link-action sc-card-link" target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundClick(project.title, 'home_projects')}>{project.cta}</a>
+                    ? <a href={project.href} className="link-action sc-card-link" target="_blank" rel="noopener noreferrer" data-track="outbound_click" data-destination={project.title} data-location="home_projects">{project.cta}</a>
                     : <span className="sc-card-note">{project.note}</span>}
                 </div>
                 <h3 className="sc-card-title sc-card-title--sm">{project.title}</h3>
@@ -209,7 +207,7 @@ function Home() {
         <div className="container">
           <div className="sc-sp-header">
             <p className="overline sc-eyebrow" style={{ marginBottom: 0 }}>Selected papers</p>
-            <Link to="/research" className="link-action">All research →</Link>
+            <a href="/research" className="link-action">All research →</a>
           </div>
           <div className="sc-sp-list">
             {selectedPapers.map((paper, i) => (
@@ -263,7 +261,7 @@ function Home() {
                   <p className="sc-kicker">{ch.kicker}</p>
                   <p className="sc-channel-body">{ch.blurb}</p>
                 </div>
-                <a href={ch.href} className="link-action sc-card-link" target="_blank" rel="noopener noreferrer" aria-label={`${ch.cta.replace(' →', '')} on ${ch.name}`} onClick={() => trackOutboundClick(ch.name, 'home_outreach')}>{ch.cta}</a>
+                <a href={ch.href} className="link-action sc-card-link" target="_blank" rel="noopener noreferrer" aria-label={`${ch.cta.replace(' →', '')} on ${ch.name}`} data-track="outbound_click" data-destination={ch.name} data-location="home_outreach">{ch.cta}</a>
               </div>
             ))}
           </div>

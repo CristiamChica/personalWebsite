@@ -1,0 +1,77 @@
+---
+// Shell for every page: <head> metadata from src/seo.js, header, footer, consent banner and the site script.
+import { ROUTES, SITE_URL, SITE_NAME, OG_IMAGE, PERSON_JSON_LD } from '../seo.js'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import CookieConsent from '../components/CookieConsent.astro'
+import '../index.css'
+import '../App.css'
+
+interface Props {
+  route: string // key in ROUTES, e.g. '/research'
+}
+
+const { route } = Astro.props
+const meta = ROUTES[route] ?? { title: SITE_NAME, description: ROUTES['/'].description }
+const url = SITE_URL + route
+const ogType = meta.article ? 'article' : route === '/' ? 'profile' : 'website'
+const jsonLd = meta.article
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: meta.article.headline,
+      description: meta.description,
+      datePublished: meta.article.datePublished,
+      url,
+      mainEntityOfPage: url,
+      image: OG_IMAGE,
+      author: { '@type': 'Person', name: PERSON_JSON_LD.name, url: SITE_URL }
+    }
+  : PERSON_JSON_LD
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content={ogType} />
+    {meta.article && <meta property="article:published_time" content={meta.article.datePublished} />}
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={OG_IMAGE} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cristian Chica — PhD in Mathematics and Head of Data at Dapper" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ccchicac" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={OG_IMAGE} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F2F5F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="App">
+      <Header />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+      <CookieConsent />
+    </div>
+    <script>
+      import '../scripts/site.js'
+    </script>
+  </body>
+</html>

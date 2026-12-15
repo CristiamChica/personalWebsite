@@ -1,0 +1,23 @@
+---
+import EmailLink from './EmailLink.jsx'
+import './Footer.css'
+
+// Build year; the site is rebuilt on every deploy
+const year = new Date().getFullYear()
+---
+<footer class="footer">
+  <div class="footer-content container">
+    <div class="footer-text">
+      <p>© {year} Cristian Camilo Chica Castaño. All rights reserved.</p>
+      <p>
+        <EmailLink source="footer" className="footer-link footer-email" />
+      </p>
+      <p class="footer-privacy">
+        This site uses Google Analytics for anonymous usage statistics.{' '}
+        <a href="/privacy" class="footer-link">Privacy Policy</a>
+        {' · '}
+        <a href="/tutoring" class="footer-link">Math tutoring</a>
+      </p>
+    </div>
+  </div>
+</footer>

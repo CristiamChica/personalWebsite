@@ -1,0 +1,26 @@
+---
+import EmailLink from './EmailLink.jsx'
+import './Header.css'
+
+// Normalise /research, /research.html and /research/ to the same key
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1')
+const NAV = [
+  { href: '/', label: 'Home', active: path === '/' || path === '/index' },
+  { href: '/research', label: 'Research', active: path === '/research' },
+  { href: '/writing', label: 'Writing', active: path.startsWith('/writing') },
+  { href: '/cv', label: 'CV', active: path === '/cv' }
+]
+---
+<header class="hdr">
+  <div class="hdr-inner container">
+    <a href="/" class="hdr-logo">Cristian Chica</a>
+    <nav class="hdr-nav">
+      {NAV.map(item => (
+        <a href={item.href} class:list={['hdr-link', { 'hdr-link--active': item.active }]} aria-current={item.active ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))}
+      <EmailLink source="header" className="btn btn--primary btn--m hdr-contact">Contact</EmailLink>
+    </nav>
+  </div>
+</header>
