@@ -23,7 +23,7 @@ function Header() {
           <Link to="/cv" className={`hdr-link${location.pathname === '/cv' ? ' hdr-link--active' : ''}`}>
             CV
           </Link>
-          <EmailLink source="Header" className="btn btn--primary btn--m hdr-contact">
+          <EmailLink source="header" className="btn btn--primary btn--m hdr-contact">
             Contact
           </EmailLink>
         </nav>

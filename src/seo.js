@@ -36,6 +36,11 @@ export const ROUTES = {
     // prerender.js emits og:type=article and BlogPosting JSON-LD for these
     article: { headline: post.title, datePublished: post.published }
   }])),
+  '/tutoring': {
+    label: 'Tutoring',
+    title: 'Math Tutoring | Cristian Chica',
+    description: 'Graduate-level mathematics tutoring with Cristian Chica, PhD in Mathematics from the University of Minnesota.'
+  },
   '/privacy': {
     label: 'Privacy Policy',
     title: 'Privacy Policy | Cristian Chica',

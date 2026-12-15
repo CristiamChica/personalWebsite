@@ -5,6 +5,7 @@ import Home from './components/Home'
 import Research from './components/Research'
 import CV from './components/CV'
 import Privacy from './components/Privacy'
+import Tutoring from './components/Tutoring'
 import Writing from './components/writing/Writing'
 import OpenAIMathRelease from './components/writing/OpenAIMathRelease'
 import Footer from './components/Footer'
@@ -41,6 +42,7 @@ function App() {
           <Route path="/cv" element={<CV />} />
           <Route path="/writing" element={<Writing />} />
           <Route path="/writing/openai-math-release" element={<OpenAIMathRelease />} />
+          <Route path="/tutoring" element={<Tutoring />} />
           <Route path="/privacy" element={<Privacy />} />
         </Routes>
       </main>
