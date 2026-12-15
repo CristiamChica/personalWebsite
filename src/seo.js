@@ -4,9 +4,7 @@ import { posts, postPath } from './data/posts.js'
 export const SITE_URL = 'https://www.cristianchica.com';
 export const SITE_NAME = 'Cristian Chica';
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
-// The address is only assembled in the browser so it never appears as plain text in the HTML
-export const EMAIL_DISPLAY = 'cristiam.chica at gmail dot com';
-export const emailAddress = () => ['cristiam.chica', 'gmail.com'].join('@');
+export { EMAIL_DISPLAY, emailAddress } from './utils/email.js';
 
 export const ROUTES = {
   '/': {

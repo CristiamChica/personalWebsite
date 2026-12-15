@@ -5,7 +5,6 @@ import CollusionChart from './diagrams/CollusionChart.jsx'
 import TwoSidedDiagram from './diagrams/TwoSidedDiagram.jsx'
 import MembershipDiagram from './diagrams/MembershipDiagram.jsx'
 import PaperRow from './PaperRow.jsx'
-import { trackPaperClick } from '../utils/analytics'
 
 const THREADS = [
   {
@@ -97,7 +96,7 @@ function Research() {
           <p className="overline rs-eyebrow">Work before the PhD</p>
           {prePhDPublications.map(pub => (
             <a key={pub.id} href={pub.url} className="rs-earlier-row" target="_blank" rel="noopener noreferrer"
-              onClick={() => trackPaperClick(pub.title, 'research_earlier', pub.url)}>
+              data-track="paper_click" data-paper-title={pub.title} data-location="research_earlier">
               <div className="rs-earlier-content">
                 <span className="rs-earlier-title">{pub.title}</span>
                 <span className="rs-earlier-meta">

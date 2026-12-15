@@ -1,26 +1,12 @@
-import React, { useEffect, useState } from 'react'
-import { EMAIL_DISPLAY, emailAddress } from '../seo'
-import { trackContactEmail } from '../utils/analytics'
+import React from 'react'
+import { EMAIL_DISPLAY } from '../utils/email.js'
 
-// mailto link whose address is only filled in after hydration, so pre-rendered HTML has no plain address.
+// mailto link rendered without the address: src/scripts/site.js fills in the href in the browser,
+// so the static HTML never contains a plain address. Clicks are tracked as contact_email.
 // Children default to the obfuscated display text ("name at gmail dot com").
 function EmailLink({ source, className, children, ...rest }) {
-  const [href, setHref] = useState(undefined)
-
-  useEffect(() => {
-    setHref(`mailto:${emailAddress()}`)
-  }, [])
-
-  const handleClick = (e) => {
-    trackContactEmail('mailto', source)
-    if (!href) {
-      e.preventDefault()
-      window.location.href = `mailto:${emailAddress()}`
-    }
-  }
-
   return (
-    <a href={href ?? '#'} className={className} onClick={handleClick} {...rest}>
+    <a href="#" className={className} data-email="" data-location={source} {...rest}>
       {children ?? EMAIL_DISPLAY}
     </a>
   )

@@ -1,4 +1,4 @@
-// Posts under /writing. seo.js builds a route for each entry; App.jsx maps the slug to its component.
+// Posts under /writing. seo.js builds a route for each entry; each post has its own page in src/pages/writing/.
 import { F } from './openaiMathAudit/figures.js'
 
 export const posts = [

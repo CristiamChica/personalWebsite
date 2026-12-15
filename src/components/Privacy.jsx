@@ -1,72 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react'
-import { optOutOfAnalytics, optInToAnalytics } from '../utils/analytics'
+import React from 'react'
 import './Privacy.css'
 
+// Static page; the opt-out controls are wired up by src/scripts/site.js ([data-analytics-controls])
 function Privacy() {
-  const [isOptedOut, setIsOptedOut] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
-
-  useEffect(() => {
-    // Check if user is already opted out
-    try {
-      const optedOut = localStorage.getItem('ga-opt-out') === 'true'
-      setIsOptedOut(optedOut)
-    } catch (error) {
-      console.error('Error checking opt-out status:', error)
-    }
-  }, [])
-
-  const handleOptOut = useCallback(async () => {
-    if (isLoading) return
-    
-    setIsLoading(true)
-    try {
-      optOutOfAnalytics()
-      setIsOptedOut(true)
-      
-      // Better user feedback with toast-style notification
-      const notification = document.createElement('div')
-      notification.textContent = 'Opted out of analytics tracking'
-      notification.className = 'toast'
-      notification.setAttribute('role', 'status')
-      document.body.appendChild(notification)
-      
-      setTimeout(() => {
-        notification.remove()
-      }, 3000)
-    } catch (error) {
-      console.error('Error opting out:', error)
-      alert('Error opting out. Please try again.')
-    } finally {
-      setIsLoading(false)
-    }
-  }, [isLoading])
-
-  const handleOptIn = useCallback(async () => {
-    if (isLoading) return
-    
-    setIsLoading(true)
-    try {
-      optInToAnalytics()
-      setIsOptedOut(false)
-      
-      // Better user feedback
-      const notification = document.createElement('div')
-      notification.textContent = 'Opted back in to analytics tracking'
-      notification.className = 'toast'
-      notification.setAttribute('role', 'status')
-      document.body.appendChild(notification)
-      
-      setTimeout(() => {
-        notification.remove()
-      }, 3000)
-    } catch (error) {
-      console.error('Error opting in:', error)
-      alert('Error opting in. Please try again.')
-    } finally {
-      setIsLoading(false)
-    }
-  }, [isLoading])
   return (
     <section id="privacy" className="privacy">
       <div className="privacy-container container">
@@ -199,31 +135,20 @@ function Privacy() {
             <div className="privacy-opt-out">
               <h3>Direct Opt-out for This Website</h3>
               <p>You can opt out of analytics tracking for this website specifically:</p>
-              {isOptedOut ? (
-                <div className="opt-out-container">
+              <div data-analytics-controls="">
+                <div className="opt-out-container" data-state="out" hidden>
                   <p className="badge badge--positive"><span className="badge-dot" />You are opted out of analytics tracking</p>
-                  <button 
-                    onClick={handleOptIn} 
-                    className="btn btn--primary btn--m"
-                    disabled={isLoading}
-                    aria-label="Opt back into analytics tracking"
-                  >
-                    {isLoading ? 'Processing...' : 'Opt Back In to Analytics'}
+                  <button type="button" className="btn btn--primary btn--m" data-opt="in">
+                    Opt Back In to Analytics
                   </button>
                 </div>
-              ) : (
-                <div className="opt-out-container">
+                <div className="opt-out-container" data-state="in">
                   <p className="badge badge--info"><span className="badge-dot" />Analytics tracking is enabled</p>
-                  <button 
-                    onClick={handleOptOut} 
-                    className="btn btn--secondary btn--m"
-                    disabled={isLoading}
-                    aria-label="Opt out of analytics tracking"
-                  >
-                    {isLoading ? 'Processing...' : 'Opt Out of Analytics'}
+                  <button type="button" className="btn btn--secondary btn--m" data-opt="out">
+                    Opt Out of Analytics
                   </button>
                 </div>
-              )}
+              </div>
             </div>
           </div>
 

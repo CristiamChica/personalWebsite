@@ -1,0 +1,19 @@
+---
+import './CookieConsent.css'
+---
+<!-- Hidden by default; src/scripts/site.js shows it when there is no stored choice and Do Not Track is off -->
+<div id="cookie-consent" class="cookie-consent-banner" role="region" aria-live="polite" aria-label="Cookie consent banner" hidden>
+  <div class="cookie-consent-content">
+    <div class="cookie-consent-text">
+      <p>
+        This website uses Google Analytics cookies to understand how visitors interact with the site.
+        All data is anonymized and used solely for improving user experience.{' '}
+        <a href="/privacy" class="cookie-consent-link">Learn more in our Privacy Policy</a>
+      </p>
+    </div>
+    <div class="cookie-consent-buttons">
+      <button type="button" class="cookie-btn cookie-btn-decline" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn-accept" data-consent="accept">Accept</button>
+    </div>
+  </div>
+</div>

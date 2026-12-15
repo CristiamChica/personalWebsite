@@ -86,3 +86,8 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Elements hidden with the hidden attribute stay hidden even when a class sets display */
+[hidden] {
+  display: none !important;
+}

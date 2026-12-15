@@ -1,12 +1,11 @@
 import React from 'react'
 import './PaperRow.css'
-import { trackPaperClick } from '../utils/analytics'
 
-// `location` labels the paper_click analytics event with where the row is shown
+// `location` labels the paper_click analytics event with where the row is shown (see src/scripts/site.js)
 function PaperRow({ index, title, meta, status, href, location, size = 'lg' }) {
   return (
     <a className={`pr pr--${size}`} href={href} target="_blank" rel="noopener noreferrer"
-      onClick={() => trackPaperClick(title, location, href)}>
+      data-track="paper_click" data-paper-title={title} data-location={location}>
       {index != null && (
         <span className={`pr-index pr-index--${size}`}>
           {String(index).padStart(2, '0')}
